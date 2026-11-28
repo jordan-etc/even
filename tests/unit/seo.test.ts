@@ -19,7 +19,10 @@ describe("URLs", () => {
     expect(() => absoluteUrl("https://evil.com")).toThrow();
   });
   it("slugifies", () => expect(slugify("  Café & Crème 2 ")).toBe("cafe-creme-2"));
-  it("formats the configured currency", () => expect(formatCurrency(10)).toMatch(/Rs|PKR/));
+  it("formats the configured currency without rounding", () => {
+    expect(formatCurrency(10)).toMatch(/(Rs|PKR)\D*10$/);
+    expect(formatCurrency(1572.5)).toContain("1,572.50");
+  });
 });
 
 describe("metadata", () => {

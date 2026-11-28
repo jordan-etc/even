@@ -1,7 +1,7 @@
 # Eventone: project rules
 
 Ecommerce site for Pakistan (https://eventone.pk). Next.js App Router, TypeScript, npm, Vercel.
-Current phase: **technical prework only**.
+Current phase: technical prework complete. The owner authorized **unstyled product page drafts** only (`lib/drafts/`, `app/[slug]/`); they return 404 on production. Design, cart, checkout and publication are not authorized.
 
 Read before relevant work: [PRD.md](PRD.md), [architecture](docs/architecture.md), [SEO](docs/seo-standards.md),
 [ecommerce SEO](docs/ecommerce-seo.md), [security](docs/security.md), [performance](docs/performance.md),

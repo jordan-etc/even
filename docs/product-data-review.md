@@ -30,3 +30,12 @@ Source: `assets/source/eventone_products.csv`, supplied by the owner and dated 2
 - At the listed sale prices only the 1000mg tablets exceed the free-shipping threshold.
 - Rewrite descriptions in original wording to avoid duplicating the source site.
 - Suggested keywords are candidates only; search demand has not been checked.
+
+## Product drafts and photos (2026-11-28)
+Drafts: `/eventone-4-face-wash`, `/eventone-c-body-milk`, `/eventone-c-tablets`. Reviews are excluded; the cream is excluded (regulatory hold). Photos were downloaded from the product pages on pharmahealth.com.pk and re-encoded into `assets/products/`.
+
+- [ ] Tablets pack in the photo reads batch PH0726, MFG 08/24, **EXP 08/26 (past)**: check stock and replace the photo
+- [ ] Face wash pack says "Fragrance free" but the ingredient list includes perfume
+- [ ] Packs make claims the drafts do not repeat: SPF 45, lightening of scars, freckles and intimate areas, "whitening", "World's Best" glutathione
+- [x] Tablets 500mg price: PKR 1800 regular, 1530 sale, as listed on pharmahealth.com.pk on 2026-11-28
+- [ ] The tablets page lists 13-digit variant SKUs (1000mg 7443258438882, 500mg 7443258438820): confirm whether they are registered GTINs

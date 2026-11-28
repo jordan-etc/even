@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { AnalyticsScripts } from "@/components/AnalyticsScripts";
 import { env } from "@/config/env";
 import { siteConfig } from "@/config/site";
+import "./globals.css";
 
 // Canonical and Open Graph values are set per page through buildMetadata().
 export const metadata: Metadata = {

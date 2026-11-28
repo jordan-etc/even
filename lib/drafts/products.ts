@@ -24,6 +24,7 @@ interface Details {
 
 export interface ProductDraft extends Details {
   slug: string;
+  name: string;
   seo: PageSeo;
   sections: { level: number; heading: string; text: string }[];
 }
@@ -77,6 +78,7 @@ const pages = content.flatMap((product) => {
   return strengths.map(({ mg, price }) => ({
     ...product,
     slug: `${product.slug}-${mg}`,
+    name: `${product.name} ${mg}`,
     title: `Eventone C Tablets ${mg} Price in Pakistan`,
     description: `Check the Eventone C Tablets ${mg} price in Pakistan, ingredients, uses and precautions. View product details.`,
     sections: product.sections.map((section) =>
@@ -91,12 +93,13 @@ const pages = content.flatMap((product) => {
   }));
 });
 
-export const productDrafts: readonly ProductDraft[] = pages.map(({ slug, title, description, sections }) => {
+export const productDrafts: readonly ProductDraft[] = pages.map(({ slug, name, title, description, sections }) => {
   const extra = details[slug];
   if (!extra) throw new Error(`Missing product details for ${slug}`);
   return {
     ...extra,
     slug,
+    name,
     sections,
     seo: {
       path: `/${slug}`,

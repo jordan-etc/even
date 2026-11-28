@@ -1,0 +1,25 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+/* Skip link: off screen until it receives keyboard focus. */
+a[href="#main-content"] {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 10;
+  padding: 10px 16px;
+  background: #fff;
+  color: #1a1a1a;
+  border: 2px solid currentColor;
+}
+
+a[href="#main-content"]:focus {
+  top: 12px;
+}

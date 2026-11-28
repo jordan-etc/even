@@ -18,8 +18,8 @@ interface Details {
   /** Shown first on the page. Set only while a regulatory hold applies. */
   holdNotice?: { text: string; url: string };
   blockers: string[];
-  /** Link to the other strength of the same product. */
-  related?: { path: `/${string}`; label: string };
+  /** All options of the same product, including this one. Each has its own page. */
+  variants?: readonly { path: `/${string}`; label: string }[];
 }
 
 export interface ProductDraft extends Details {
@@ -27,6 +27,11 @@ export interface ProductDraft extends Details {
   seo: PageSeo;
   sections: { level: number; heading: string; text: string }[];
 }
+
+const tabletStrengths = [
+  { path: "/eventone-c-tablets-1000mg", label: "1000mg" },
+  { path: "/eventone-c-tablets-500mg", label: "500mg" },
+] as const;
 
 const details: Record<string, Details> = {
   "even-tone-c-cream-price-in-pakistan": {
@@ -51,12 +56,12 @@ const details: Record<string, Details> = {
   "eventone-c-tablets-1000mg": {
     packSize: "10 tablets",
     prices: [{ regularPrice: 3000, offerPrice: 2550 }],
-    related: { path: "/eventone-c-tablets-500mg", label: "Eventone C Tablets 500mg" },
+    variants: tabletStrengths,
     blockers: ["Dosage", "Replace photo showing EXP 08/26", "Registration status"],
   },
   "eventone-c-tablets-500mg": {
     prices: [{ regularPrice: 1800, offerPrice: 1530 }],
-    related: { path: "/eventone-c-tablets-1000mg", label: "Eventone C Tablets 1000mg" },
+    variants: tabletStrengths,
     blockers: ["Dosage", "Pack size", "500mg product photo", "Registration status"],
   },
 };

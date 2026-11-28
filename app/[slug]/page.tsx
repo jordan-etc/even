@@ -60,6 +60,22 @@ export default async function ProductDraftPage({ params }: PageProps<"/[slug]">)
         />
       )}
       <p>{title?.text}</p>
+      {product.variants && (
+        <nav aria-label="Strength">
+          <p>Strength:</p>
+          <ul>
+            {product.variants.map(({ path, label }) => (
+              <li key={path}>
+                {path === product.seo.path ? (
+                  <strong aria-current="page">{label} (selected)</strong>
+                ) : (
+                  <Link href={path as LinkProps<string>["href"]}>{label}</Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
       {product.packSize && <p>Pack size: {product.packSize}</p>}
       {product.prices.map(({ label, regularPrice, offerPrice }) => (
         <p key={offerPrice}>
@@ -76,11 +92,6 @@ export default async function ProductDraftPage({ params }: PageProps<"/[slug]">)
           </section>
         );
       })}
-      {product.related && (
-        <p>
-          Other strength: <Link href={product.related.path as LinkProps<string>["href"]}>{product.related.label}</Link>
-        </p>
-      )}
     </article>
   );
 }

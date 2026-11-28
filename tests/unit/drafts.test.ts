@@ -24,10 +24,12 @@ describe("product drafts", () => {
     }
   });
 
-  it("gives each tablet strength its own price and a working link to the other", () => {
+  it("lists both tablet strengths as variants, each with its own page and price", () => {
     const tablets = productDrafts.filter((p) => p.slug.includes("tablets"));
     expect(tablets.map((p) => p.prices.map((price) => price.offerPrice))).toEqual([[2550], [1530]]);
-    expect(tablets.map((p) => p.related?.path)).toEqual([tablets[1]?.seo.path, tablets[0]?.seo.path]);
+    for (const page of tablets) {
+      expect(page.variants?.map((v) => v.path)).toEqual(tablets.map((p) => p.seo.path));
+    }
   });
 
   it("shows the DRAP alert and no price block for the held cream", () => {

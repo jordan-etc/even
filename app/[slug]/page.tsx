@@ -3,6 +3,7 @@ import Image, { type StaticImageData } from "next/image";
 import { notFound } from "next/navigation";
 import faceWash from "@/assets/products/eventone-4-face-wash.webp";
 import bodyMilk from "@/assets/products/eventone-c-body-milk.webp";
+import cream from "@/assets/products/eventone-c-cream.webp";
 import tablets from "@/assets/products/eventone-c-tablets-1000mg.webp";
 import { env } from "@/config/env";
 import { productDrafts } from "@/lib/drafts/products";
@@ -11,6 +12,7 @@ import { buildMetadata } from "@/lib/seo";
 import { formatCurrency } from "@/lib/utilities/format";
 
 const images: Record<string, { src: StaticImageData; alt: string }> = {
+  "even-tone-c-cream-price-in-pakistan": { src: cream, alt: "Eventone-C Cream tube beside its carton" },
   "eventone-4-face-wash": { src: faceWash, alt: "Eventone 4 Lightening Face Wash bottle beside its carton" },
   "eventone-c-body-milk": { src: bodyMilk, alt: "Eventone-C Body Milk tube beside its red and white carton" },
   "eventone-c-tablets": { src: tablets, alt: "Eventone-C 1gm tablets, carton of 10" },
@@ -36,13 +38,15 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
 export default async function ProductDraftPage({ params }: PageProps<"/[slug]">) {
   const product = await findDraft(params);
   const image = images[product.slug];
-  const prices = [
-    { label: product.priceNote, regularPrice: product.regularPrice, offerPrice: product.offerPrice },
-    ...(product.otherPrices ?? []),
-  ];
+  const [title, ...sections] = product.sections;
   return (
     <article>
-      <h1>{product.heading}</h1>
+      {product.holdNotice && (
+        <p role="note">
+          <strong>{product.holdNotice.text}</strong> <a href={product.holdNotice.url}>Read the DRAP alert</a>
+        </p>
+      )}
+      <h1>{title?.heading}</h1>
       {image && (
         <Image
           src={image.src}
@@ -54,19 +58,20 @@ export default async function ProductDraftPage({ params }: PageProps<"/[slug]">)
           fetchPriority="high"
         />
       )}
-      <p>{product.intro}</p>
-      {prices.map(({ label, regularPrice, offerPrice }) => (
+      <p>{title?.text}</p>
+      {product.packSize && <p>Pack size: {product.packSize}</p>}
+      {product.prices.map(({ label, regularPrice, offerPrice }) => (
         <p key={offerPrice}>
           {label && `${label}: `}Regular price <del>{formatCurrency(regularPrice)}</del>, offer price{" "}
           <ins>{formatCurrency(offerPrice)}</ins>
         </p>
       ))}
-      {product.sections.map(({ level, heading, text }) => {
+      {sections.map(({ level, heading, text }) => {
         const Heading = level === 2 ? "h2" : "h3";
         return (
           <section key={heading}>
             <Heading>{heading}</Heading>
-            {text && <p>{text}</p>}
+            <p>{text}</p>
           </section>
         );
       })}

@@ -39,3 +39,15 @@ Drafts: `/eventone-4-face-wash`, `/eventone-c-body-milk`, `/eventone-c-tablets`.
 - [ ] Packs make claims the drafts do not repeat: SPF 45, lightening of scars, freckles and intimate areas, "whitening", "World's Best" glutathione
 - [x] Tablets 500mg price: PKR 1800 regular, 1530 sale, as listed on pharmahealth.com.pk on 2026-11-28
 - [ ] The tablets page lists 13-digit variant SKUs (1000mg 7443258438882, 500mg 7443258438820): confirm whether they are registered GTINs
+## Owner updates and web research (2026-11-28)
+- Owner states stock expiry is one year from now (about November 2027). The tablets photo still shows EXP 08/26.
+- Owner confirms the face wash contains perfume. Packaging still reads "Fragrance free": correct the pack.
+- Owner asked for the supplied content as written; review sections are excluded. Two sentences updated: 500mg price, face wash perfume.
+- Four drafts now exist, replacing the three-draft list above. Packaging claims are visible in photos.
+
+Pack sizes from third-party retailer listings, not manufacturer confirmed: cream 30 g, face wash 100 ml, body milk 150 ml. Tablets 1000mg: carton of 10 (photo). 500mg count unknown.
+Sources: dwatson.pk/eventone-c-cream-30gm.html, healthwire.pk/pharmacy/medicine/eventone-c-cream-30g, myvitaminstore.pk/products/eventone-lightening-face-wash-100ml-pharma-health, derma.pk/products/eventone-c-skin-lghtening-body-milk-for-men-and-women-150ml
+
+- [ ] A Carrefour UAE listing for the 150 ml body milk says SPF 35; the pack photo says SPF 45
+- [ ] The brand site's tablet page claims melasma, immune and liver benefits and gives long durations by skin colour: not used; review them there
+- [ ] No registration information for any product was found online; no later DRAP update on the cream was found (limited search)

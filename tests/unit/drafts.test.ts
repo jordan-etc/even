@@ -4,7 +4,8 @@ import { staticPages } from "@/lib/pages";
 import { validatePageSeo } from "@/lib/seo";
 
 describe("product drafts", () => {
-  it("have valid, unique metadata within the editorial targets", () => {
+  it("cover four products with valid, unique metadata", () => {
+    expect(productDrafts).toHaveLength(4);
     expect(validatePageSeo([...staticPages, ...productDrafts.map((p) => ({ ...p.seo, noindex: false }))]))
       .toEqual([]);
   });
@@ -16,9 +17,16 @@ describe("product drafts", () => {
     }
   });
 
-  it("exclude the held cream, reviews and unverified claims", () => {
-    expect(productDrafts.map((p) => p.slug).join()).not.toContain("cream");
-    const copy = JSON.stringify(productDrafts.map(({ intro, sections }) => ({ intro, sections })));
-    expect(copy).not.toMatch(/review|testimonial|supplier|catalogue|SPF ?45|fragrance-free/i);
+  it("start with the only H1 and contain no review sections", () => {
+    for (const { sections } of productDrafts) {
+      expect(sections.map((s) => s.level === 1)).toEqual(sections.map((_, i) => i === 0));
+      expect(sections.map((s) => s.heading).join()).not.toMatch(/review|testimonial/i);
+    }
+  });
+
+  it("shows the DRAP alert and no price block for the held cream", () => {
+    const cream = productDrafts.find((p) => p.slug.includes("cream"));
+    expect(cream?.holdNotice?.text).toContain("12706");
+    expect(cream?.prices).toEqual([]);
   });
 });

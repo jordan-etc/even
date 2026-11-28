@@ -2,6 +2,8 @@
 
 **Status: HOLD. Do not publish a sales page, price, offer, structured data or feed entry for this cream.**
 
+A local, unpublished draft page exists (owner request, 2026-11-28). It shows the safety alert first, has no price block or offer, and returns 404 on production. Its owner-written body text mentions list prices; remove these or lift the hold before any publication.
+
 ## Source
 DRAP Rapid Alert No. I/S/01-26-128, 14 January 2026, read on 2026-11-28:
 https://www.dra.gov.pk/wp-content/uploads/2026/01/128.-Rapid-Alert-Eventone-C.pdf

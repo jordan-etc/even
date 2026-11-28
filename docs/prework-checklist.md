@@ -4,7 +4,10 @@
 - [ ] Niche, primary and secondary keywords, target audience and cities
 - [ ] Business objectives
 - [ ] Logo (light and dark), favicon (ICO, SVG), 180px Apple icon, 192px and 512px PNG
-- [ ] 1200×630 social image, brand colors, typography, designs
+- [x] Primary brand color: `#B20107`
+- [ ] 1200×630 social image, any secondary colors, typography, designs
+- [ ] High-resolution original of the Eventone-C photo (current copy: `assets/source/`)
+- [ ] Confirmation of cosmetic claims on the pack and any required product registration
 - [ ] Legal business name, email, phone, WhatsApp, address, physical store yes/no
 - [ ] Facebook, Instagram, TikTok, LinkedIn, YouTube, X and other links
 - [ ] Marketing copy and blog plan

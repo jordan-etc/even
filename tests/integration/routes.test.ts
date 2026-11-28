@@ -31,9 +31,8 @@ describe("metadata routes", () => {
     expect(text).not.toMatch(/TODO|null|undefined|localhost/);
   });
 
-  it("omits unsupplied brand assets from the manifest", () => {
-    expect(manifest()).toMatchObject({ name: "Eventone", icons: [] });
-    expect(manifest()).not.toHaveProperty("theme_color");
+  it("publishes only supplied brand assets in the manifest", () => {
+    expect(manifest()).toMatchObject({ name: "Eventone", icons: [], theme_color: "#B20107" });
   });
 });
 

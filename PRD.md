@@ -12,7 +12,11 @@ Not supplied. Needed: goals, success measures, launch date, budget constraints.
 Market: Pakistan. Audience and priority cities: not supplied.
 
 ## Product types, catalog, categories, variants, attributes
-Niche and products are not supplied. **Proposed** model: category tree of at most two levels; each product has one primary category and optional secondary ones; variants share a product group and differ by attributes such as color, size or material (`types/ecommerce.ts`).
+Primary brand color supplied by the owner: `#B20107`.
+
+One product photo supplied (`assets/source/eventone-c-cream.png`). The packaging reads: "Eventone-C, L-Glutathione + Vitamin C Cream", "To treat skin darkness", "Intensive skin fairness", "Brightens dull skin", "Even out skin tone", "Antioxidant protection", "For men & women". These are pack statements, not verified claims. Price, size, ingredients, SKU, GTIN, brand ownership and stock are not supplied. Niche is awaiting owner confirmation.
+
+**Proposed** model: category tree of at most two levels; each product has one primary category and optional secondary ones; variants share a product group and differ by attributes such as color, size or material (`types/ecommerce.ts`).
 
 ## Roles (Proposed)
 - Guest: browse, search, buy without an account, track an order with order number plus verified contact.

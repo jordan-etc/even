@@ -31,6 +31,6 @@ export const siteConfig: SiteConfig = {
     logoDark: null,
     defaultOgImage: null,
     icons: [],
-    themeColor: null,
+    themeColor: "#B20107",
   },
 };

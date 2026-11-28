@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import Link, { type LinkProps } from "next/link";
 import { notFound } from "next/navigation";
-import faceWash from "@/assets/products/eventone-4-face-wash.webp";
-import bodyMilk from "@/assets/products/eventone-c-body-milk.webp";
-import cream from "@/assets/products/eventone-c-cream.webp";
-import tablets from "@/assets/products/eventone-c-tablets-1000mg.webp";
 import { JsonLd } from "@/components/JsonLd";
 import { env } from "@/config/env";
 import { siteConfig } from "@/config/site";
 import { deliveryInfo } from "@/lib/drafts/delivery";
+import { productImages as images } from "@/lib/drafts/images";
 import { productDrafts, type Price } from "@/lib/drafts/products";
 import { buildAltText } from "@/lib/images/alt-text";
 import { breadcrumbSchema } from "@/lib/schema/page";
@@ -17,13 +14,6 @@ import { buildMetadata } from "@/lib/seo";
 import { formatCurrency } from "@/lib/utilities/format";
 import { bodyFont, headingFont } from "./fonts";
 import styles from "./product.module.css";
-
-const images: Record<string, { src: StaticImageData; alt: string }> = {
-  "even-tone-c-cream-price-in-pakistan": { src: cream, alt: "Eventone-C Cream tube beside its carton" },
-  "eventone-4-face-wash": { src: faceWash, alt: "Eventone 4 Lightening Face Wash bottle beside its carton" },
-  "eventone-c-body-milk": { src: bodyMilk, alt: "Eventone-C Body Milk tube beside its red and white carton" },
-  "eventone-c-tablets-1000mg": { src: tablets, alt: "Eventone-C 1gm tablets, carton of 10" },
-};
 
 // Draft previews only: production builds generate none of these routes.
 export const dynamicParams = false;

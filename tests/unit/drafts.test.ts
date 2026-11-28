@@ -1,7 +1,41 @@
 import { describe, expect, it } from "vitest";
+import { deliveryInfo } from "@/lib/drafts/delivery";
+import { about, FEATURED_SLUG, HERO_SLUGS, howItWorks, productRanges, spotlight } from "@/lib/drafts/home";
 import { productDrafts } from "@/lib/drafts/products";
 import { staticPages } from "@/lib/pages";
 import { validatePageSeo } from "@/lib/seo";
+
+describe("home page draft", () => {
+  const bySlug = new Map(productDrafts.map((p) => [p.slug, p]));
+  const promoted = [
+    FEATURED_SLUG,
+    HERO_SLUGS.main,
+    HERO_SLUGS.side,
+    spotlight.slug,
+    ...Object.values(about.photos),
+    ...howItWorks.photos,
+    ...productRanges.flatMap((r) => r.slugs),
+  ];
+
+  it("promotes only existing products that are not on hold", () => {
+    for (const slug of promoted) {
+      expect(bySlug.get(slug), slug).toBeDefined();
+      expect(bySlug.get(slug)?.holdNotice, slug).toBeUndefined();
+    }
+  });
+
+  it("names only ingredients from the owner's ingredient sections", () => {
+    for (const { slugs, ingredients } of productRanges) {
+      const text = bySlug.get(slugs[0]!)?.sections.find((s) => s.heading.includes("Ingredients"))?.text;
+      for (const ingredient of ingredients) expect(text?.toLowerCase(), ingredient).toContain(ingredient.toLowerCase());
+    }
+  });
+
+  it("keeps delivery figures in step with the owner's wording", () => {
+    expect(deliveryInfo.freeShipping).toContain(`PKR ${deliveryInfo.freeShippingFrom.toLocaleString("en-US")}`);
+    expect(deliveryInfo.returns).toContain(`within ${deliveryInfo.replacementDays} days`);
+  });
+});
 
 describe("product drafts", () => {
   it("cover five pages with valid, unique metadata", () => {

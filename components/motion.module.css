@@ -1,0 +1,18 @@
+/* Cards rise into view while scrolling. Skipped when the visitor prefers reduced motion
+   or the browser lacks scroll-driven animations, so content is never hidden. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}

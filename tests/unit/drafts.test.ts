@@ -4,8 +4,8 @@ import { staticPages } from "@/lib/pages";
 import { validatePageSeo } from "@/lib/seo";
 
 describe("product drafts", () => {
-  it("cover four products with valid, unique metadata", () => {
-    expect(productDrafts).toHaveLength(4);
+  it("cover five pages with valid, unique metadata", () => {
+    expect(productDrafts).toHaveLength(5);
     expect(validatePageSeo([...staticPages, ...productDrafts.map((p) => ({ ...p.seo, noindex: false }))]))
       .toEqual([]);
   });
@@ -22,6 +22,12 @@ describe("product drafts", () => {
       expect(sections.map((s) => s.level === 1)).toEqual(sections.map((_, i) => i === 0));
       expect(sections.map((s) => s.heading).join()).not.toMatch(/review|testimonial/i);
     }
+  });
+
+  it("gives each tablet strength its own price and a working link to the other", () => {
+    const tablets = productDrafts.filter((p) => p.slug.includes("tablets"));
+    expect(tablets.map((p) => p.prices.map((price) => price.offerPrice))).toEqual([[2550], [1530]]);
+    expect(tablets.map((p) => p.related?.path)).toEqual([tablets[1]?.seo.path, tablets[0]?.seo.path]);
   });
 
   it("shows the DRAP alert and no price block for the held cream", () => {

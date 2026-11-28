@@ -51,3 +51,4 @@ Sources: dwatson.pk/eventone-c-cream-30gm.html, healthwire.pk/pharmacy/medicine/
 - [ ] A Carrefour UAE listing for the 150 ml body milk says SPF 35; the pack photo says SPF 45
 - [ ] The brand site's tablet page claims melasma, immune and liver benefits and gives long durations by skin colour: not used; review them there
 - [ ] No registration information for any product was found online; no later DRAP update on the cream was found (limited search)
+- Owner decision (2026-11-28): separate pages for tablets 1000mg (`/eventone-c-tablets-1000mg`) and 500mg (`/eventone-c-tablets-500mg`). Most sections are shared: add strength-specific copy before publishing to avoid near-duplicate pages. No 500mg photo is available; the 1gm photo is not reused.

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image, { type StaticImageData } from "next/image";
+import Link, { type LinkProps } from "next/link";
 import { notFound } from "next/navigation";
 import faceWash from "@/assets/products/eventone-4-face-wash.webp";
 import bodyMilk from "@/assets/products/eventone-c-body-milk.webp";
@@ -15,7 +16,7 @@ const images: Record<string, { src: StaticImageData; alt: string }> = {
   "even-tone-c-cream-price-in-pakistan": { src: cream, alt: "Eventone-C Cream tube beside its carton" },
   "eventone-4-face-wash": { src: faceWash, alt: "Eventone 4 Lightening Face Wash bottle beside its carton" },
   "eventone-c-body-milk": { src: bodyMilk, alt: "Eventone-C Body Milk tube beside its red and white carton" },
-  "eventone-c-tablets": { src: tablets, alt: "Eventone-C 1gm tablets, carton of 10" },
+  "eventone-c-tablets-1000mg": { src: tablets, alt: "Eventone-C 1gm tablets, carton of 10" },
 };
 
 // Draft previews only: production builds generate none of these routes.
@@ -75,6 +76,11 @@ export default async function ProductDraftPage({ params }: PageProps<"/[slug]">)
           </section>
         );
       })}
+      {product.related && (
+        <p>
+          Other strength: <Link href={product.related.path as LinkProps<string>["href"]}>{product.related.label}</Link>
+        </p>
+      )}
     </article>
   );
 }

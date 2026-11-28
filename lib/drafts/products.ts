@@ -18,6 +18,8 @@ interface Details {
   /** Shown first on the page. Set only while a regulatory hold applies. */
   holdNotice?: { text: string; url: string };
   blockers: string[];
+  /** Link to the other strength of the same product. */
+  related?: { path: `/${string}`; label: string };
 }
 
 export interface ProductDraft extends Details {
@@ -46,16 +48,45 @@ const details: Record<string, Details> = {
     prices: [{ regularPrice: 2895, offerPrice: 2460.75 }],
     blockers: ["SPF value and claims evidence", "Registration status", "Confirm pack size"],
   },
-  "eventone-c-tablets": {
-    prices: [
-      { label: "1000mg (carton of 10 tablets)", regularPrice: 3000, offerPrice: 2550 },
-      { label: "500mg", regularPrice: 1800, offerPrice: 1530 },
-    ],
-    blockers: ["Dosage for each strength", "Replace photo showing EXP 08/26", "Registration status", "500mg pack size"],
+  "eventone-c-tablets-1000mg": {
+    packSize: "10 tablets",
+    prices: [{ regularPrice: 3000, offerPrice: 2550 }],
+    related: { path: "/eventone-c-tablets-500mg", label: "Eventone C Tablets 500mg" },
+    blockers: ["Dosage", "Replace photo showing EXP 08/26", "Registration status"],
+  },
+  "eventone-c-tablets-500mg": {
+    prices: [{ regularPrice: 1800, offerPrice: 1530 }],
+    related: { path: "/eventone-c-tablets-1000mg", label: "Eventone C Tablets 1000mg" },
+    blockers: ["Dosage", "Pack size", "500mg product photo", "Registration status"],
   },
 };
 
-export const productDrafts: readonly ProductDraft[] = content.map(({ slug, title, description, sections }) => {
+/** Page-specific wording for each tablet strength; all other sections are shared. */
+const strengths = [
+  { mg: "1000mg", price: "Rs. 3,000, with a catalogue offer of Rs. 2,550" },
+  { mg: "500mg", price: "Rs. 1,800, with a catalogue offer of Rs. 1,530" },
+];
+
+const pages = content.flatMap((product) => {
+  if (product.slug !== "eventone-c-tablets") return [product];
+  return strengths.map(({ mg, price }) => ({
+    ...product,
+    slug: `${product.slug}-${mg}`,
+    title: `Eventone C Tablets ${mg} Price in Pakistan`,
+    description: `Check the Eventone C Tablets ${mg} price in Pakistan, ingredients, uses and precautions. View product details.`,
+    sections: product.sections.map((section) =>
+      section.level === 1
+        ? {
+            ...section,
+            heading: `Eventone C Tablets ${mg} Price in Pakistan`,
+            text: `Eventone C Tablets ${mg} are listed at ${price}. Consult a healthcare professional before choosing an oral supplement.`,
+          }
+        : section,
+    ),
+  }));
+});
+
+export const productDrafts: readonly ProductDraft[] = pages.map(({ slug, title, description, sections }) => {
   const extra = details[slug];
   if (!extra) throw new Error(`Missing product details for ${slug}`);
   return {

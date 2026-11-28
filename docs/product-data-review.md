@@ -11,8 +11,9 @@ Source: `assets/source/eventone_products.csv`, supplied by the owner and dated 2
 | Eventone C Tablets 500mg (inferred, unconfirmed) | 1800 | 1530 |
 
 ## Resolve before publishing
-- [ ] Relationship with Pharma Health (owner, authorized reseller or other) and permission to use its text and images
-- [ ] Ratings and review counts come from another site: do not display them or add rating markup unless the reviews are genuinely this store's and policy permits
+- [x] Ownership: the owner confirmed on 2026-11-28 that they are the brand owner
+- [ ] Confirm whether "Pharma Health" is the owner's company (legal business name) and whether pharmahealth.com.pk stays live alongside eventone.pk
+- [ ] Ratings and review counts were collected on another site: do not display them or add rating markup unless the underlying genuine reviews can be shown on eventone.pk and policy permits
 - [ ] Current prices, sale period and whether paisa amounts are rounded
 - [ ] Real stock for this store
 - [ ] Tablets: 500mg price; dosage text says 500 mg twice daily although a 1000mg variant exists

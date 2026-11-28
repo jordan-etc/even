@@ -21,6 +21,10 @@ This Next.js version differs from older tutorials: check `node_modules/next/dist
 - Do not block legitimate AI/search crawlers from public content without authorization.
 - Preserve uncommitted work. Never force-push, push, publish or deploy without permission.
 
+## Regulatory hold
+
+Eventone-C Cream is subject to a DRAP alert. Read [docs/regulatory-hold.md](docs/regulatory-hold.md) before any work involving it. Do not publish or sell it until the owner provides the evidence listed there.
+
 ## Done means
 
 `npm run check` passes (lint, type-check, tests, build, SEO audit, secret scan). Build and audit must share the same environment variables.
